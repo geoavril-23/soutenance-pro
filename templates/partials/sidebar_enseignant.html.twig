@@ -1,0 +1,21 @@
+<div class="col-md-2 sidebar">
+    <div class="sidebar-brand">
+        <i class="bi bi-mortarboard-fill"></i>
+        <p class="user-name">{{ app.user.prenom }} {{ app.user.nom }}</p>
+        <p><span class="badge" style="background:var(--cafe-light);color:var(--cafe-dark);font-size:0.7rem;">Enseignant</span></p>
+    </div>
+    <nav class="nav flex-column">
+        <a class="nav-link {{ app.request.attributes.get('_route') == 'dashboard_enseignant' ? 'active' }}" href="{{ path('dashboard_enseignant') }}">
+            <i class="bi bi-speedometer2"></i>Tableau de bord
+        </a>
+        <a class="nav-link {{ app.request.attributes.get('_route') == 'enseignant_mes_soutenances' ? 'active' }}" href="{{ path('enseignant_mes_soutenances') }}">
+            <i class="bi bi-calendar-check"></i>Mes soutenances
+        </a>
+        <a class="nav-link {{ app.request.attributes.get('_route') == 'enseignant_mes_jurys' ? 'active' }}" href="{{ path('enseignant_mes_jurys') }}">
+            <i class="bi bi-people"></i>Mes jurys
+        </a>
+        <a class="nav-link" href="{{ path('app_logout') }}">
+            <i class="bi bi-box-arrow-right"></i>Déconnexion
+        </a>
+    </nav>
+</div>

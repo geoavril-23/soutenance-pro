@@ -1,0 +1,68 @@
+{% extends 'base.html.twig' %}
+{% block title %}{{ titre }} — SoutenancePro{% endblock %}
+{% block body %}
+<div class="container-fluid"><div class="row">
+{% include 'partials/sidebar_admin.html.twig' %}
+<div class="col-md-10 p-4">
+    <div class="d-flex align-items-center gap-3 mb-4">
+        <a href="{{ path('soutenance_index') }}" class="btn btn-outline-cafe btn-sm"><i class="bi bi-arrow-left"></i></a>
+        <h2 class="fw-bold mb-0" style="color:var(--cafe-dark);">{{ titre }}</h2>
+    </div>
+    {% for msg in app.flashes('error') %}<div class="alert alert-danger mb-3"><i class="bi bi-exclamation-triangle me-1"></i>{{ msg }}</div>{% endfor %}
+    <div class="card" style="max-width:700px;">
+        <div class="card-header-cafe"><i class="bi bi-calendar-event me-2"></i>{{ titre }}</div>
+        <div class="card-body p-4">
+            {{ form_start(form) }}
+            <div class="row g-3 mb-3">
+                <div class="col-6">
+                    {{ form_label(form.date, null, {'label_attr':{'class':'form-label fw-semibold'}}) }}
+                    {{ form_widget(form.date, {'attr':{'class':'form-control'}}) }}
+                    <div class="text-danger small">{{ form_errors(form.date) }}</div>
+                </div>
+                <div class="col-6">
+                    {{ form_label(form.heure, null, {'label_attr':{'class':'form-label fw-semibold'}}) }}
+                    {{ form_widget(form.heure, {'attr':{'class':'form-control'}}) }}
+                    <div class="text-danger small">{{ form_errors(form.heure) }}</div>
+                </div>
+            </div>
+            <div class="mb-3">
+                {{ form_label(form.etudiant, null, {'label_attr':{'class':'form-label fw-semibold'}}) }}
+                {{ form_widget(form.etudiant, {'attr':{'class':'form-select'}}) }}
+                <div class="text-danger small">{{ form_errors(form.etudiant) }}</div>
+            </div>
+            <div class="mb-3">
+                {{ form_label(form.salle, null, {'label_attr':{'class':'form-label fw-semibold'}}) }}
+                {{ form_widget(form.salle, {'attr':{'class':'form-select'}}) }}
+                <div class="text-danger small">{{ form_errors(form.salle) }}</div>
+            </div>
+            <p class="fw-semibold mt-3 mb-2" style="color:var(--cafe);">Composition du jury</p>
+            <div class="row g-3 mb-3">
+                <div class="col-md-4">
+                    {{ form_label(form.president, null, {'label_attr':{'class':'form-label fw-semibold'}}) }}
+                    {{ form_widget(form.president, {'attr':{'class':'form-select'}}) }}
+                    <div class="text-danger small">{{ form_errors(form.president) }}</div>
+                </div>
+                <div class="col-md-4">
+                    {{ form_label(form.rapporteur, null, {'label_attr':{'class':'form-label fw-semibold'}}) }}
+                    {{ form_widget(form.rapporteur, {'attr':{'class':'form-select'}}) }}
+                    <div class="text-danger small">{{ form_errors(form.rapporteur) }}</div>
+                </div>
+                <div class="col-md-4">
+                    {{ form_label(form.examinateur, null, {'label_attr':{'class':'form-label fw-semibold'}}) }}
+                    {{ form_widget(form.examinateur, {'attr':{'class':'form-select'}}) }}
+                    <div class="text-danger small">{{ form_errors(form.examinateur) }}</div>
+                </div>
+            </div>
+            <div class="mb-3">
+                {{ form_label(form.description, null, {'label_attr':{'class':'form-label fw-semibold'}}) }}
+                {{ form_widget(form.description, {'attr':{'class':'form-control','rows':2}}) }}
+            </div>
+            <div class="d-flex gap-2 mt-4">
+                <button type="submit" class="btn btn-cafe"><i class="bi bi-floppy me-1"></i>Enregistrer</button>
+                <a href="{{ path('soutenance_index') }}" class="btn btn-outline-secondary">Annuler</a>
+            </div>
+            {{ form_end(form) }}
+        </div>
+    </div>
+</div></div></div>
+{% endblock %}

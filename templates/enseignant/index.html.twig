@@ -1,0 +1,43 @@
+{% extends 'base.html.twig' %}
+{% block title %}Enseignants — SoutenancePro{% endblock %}
+{% block body %}
+<div class="container-fluid"><div class="row">
+{% include 'partials/sidebar_admin.html.twig' %}
+<div class="col-md-10 p-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold mb-0" style="color:var(--cafe-dark);"><i class="bi bi-person-badge me-2"></i>Enseignants</h2>
+        <a href="{{ path('enseignant_new') }}" class="btn btn-cafe"><i class="bi bi-person-plus me-1"></i>Ajouter</a>
+    </div>
+    {% for msg in app.flashes('success') %}<div class="alert alert-success py-2 mb-3"><i class="bi bi-check-circle me-1"></i>{{ msg }}</div>{% endfor %}
+    <div class="card">
+        <div class="card-header-cafe"><i class="bi bi-list me-2"></i>{{ enseignants|length }} enseignant(s)</div>
+        <div class="card-body p-0">
+            {% if enseignants is empty %}
+                <div class="p-4 text-center text-muted"><i class="bi bi-inbox fs-1 d-block mb-2"></i>Aucun enseignant enregistré.</div>
+            {% else %}
+            <table class="table table-hover mb-0">
+                <thead><tr><th>#</th><th>Nom</th><th>Prénom</th><th>Email</th><th>Spécialité</th><th class="text-center">Actions</th></tr></thead>
+                <tbody>
+                {% for e in enseignants %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td class="fw-semibold">{{ e.nom }}</td>
+                    <td>{{ e.prenom }}</td>
+                    <td><small>{{ e.email }}</small></td>
+                    <td><span class="badge-cafe">{{ e.specialite }}</span></td>
+                    <td class="text-center">
+                        <a href="{{ path('enseignant_edit', {id: e.id}) }}" class="btn btn-sm btn-outline-cafe me-1"><i class="bi bi-pencil"></i></a>
+                        <form method="POST" action="{{ path('enseignant_delete', {id: e.id}) }}" class="d-inline" onsubmit="return confirm('Supprimer cet enseignant ?')">
+                            <input type="hidden" name="_token" value="{{ csrf_token('delete'~e.id) }}">
+                            <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+            {% endif %}
+        </div>
+    </div>
+</div></div></div>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends 'base.html.twig' %}
+{% block title %}{{ titre }} — SoutenancePro{% endblock %}
+{% block body %}
+<div class="container-fluid"><div class="row">
+{% include 'partials/sidebar_admin.html.twig' %}
+<div class="col-md-10 p-4">
+    <div class="d-flex align-items-center gap-3 mb-4">
+        <a href="{{ path('salle_index') }}" class="btn btn-outline-cafe btn-sm"><i class="bi bi-arrow-left"></i></a>
+        <h2 class="fw-bold mb-0" style="color:var(--cafe-dark);">{{ titre }}</h2>
+    </div>
+    <div class="card" style="max-width:480px;">
+        <div class="card-header-cafe"><i class="bi bi-door-open me-2"></i>{{ titre }}</div>
+        <div class="card-body p-4">
+            {{ form_start(form) }}
+            <div class="mb-3">
+                {{ form_label(form.code, null, {'label_attr':{'class':'form-label fw-semibold'}}) }}
+                {{ form_widget(form.code, {'attr':{'class':'form-control','placeholder':'Ex: A101'}}) }}
+                <div class="text-danger small">{{ form_errors(form.code) }}</div>
+            </div>
+            <div class="mb-3">
+                {{ form_label(form.capacite, null, {'label_attr':{'class':'form-label fw-semibold'}}) }}
+                {{ form_widget(form.capacite, {'attr':{'class':'form-control','min':1}}) }}
+                <div class="text-danger small">{{ form_errors(form.capacite) }}</div>
+            </div>
+            <div class="mb-3">
+                {{ form_label(form.localisation, null, {'label_attr':{'class':'form-label fw-semibold'}}) }}
+                {{ form_widget(form.localisation, {'attr':{'class':'form-control','placeholder':'Ex: Bâtiment A, 1er étage'}}) }}
+                <div class="text-danger small">{{ form_errors(form.localisation) }}</div>
+            </div>
+            <div class="d-flex gap-2 mt-4">
+                <button type="submit" class="btn btn-cafe"><i class="bi bi-floppy me-1"></i>Enregistrer</button>
+                <a href="{{ path('salle_index') }}" class="btn btn-outline-secondary">Annuler</a>
+            </div>
+            {{ form_end(form) }}
+        </div>
+    </div>
+</div></div></div>
+{% endblock %}

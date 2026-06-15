@@ -1,0 +1,27 @@
+<div class="col-md-2 sidebar">
+    <div class="sidebar-brand">
+        <i class="bi bi-mortarboard-fill"></i>
+        <p class="user-name">{{ app.user.prenom }} {{ app.user.nom }}</p>
+        <p><span class="badge" style="background:var(--cafe-light);color:var(--cafe-dark);font-size:0.7rem;">Administrateur</span></p>
+    </div>
+    <nav class="nav flex-column">
+        <a class="nav-link {{ app.request.attributes.get('_route') == 'dashboard_admin' ? 'active' }}" href="{{ path('dashboard_admin') }}">
+            <i class="bi bi-speedometer2"></i>Tableau de bord
+        </a>
+        <a class="nav-link {{ app.request.attributes.get('_route') starts with 'etudiant' ? 'active' }}" href="{{ path('etudiant_index') }}">
+            <i class="bi bi-people"></i>Étudiants
+        </a>
+        <a class="nav-link {{ app.request.attributes.get('_route') starts with 'enseignant' ? 'active' }}" href="{{ path('enseignant_index') }}">
+            <i class="bi bi-person-badge"></i>Enseignants
+        </a>
+        <a class="nav-link {{ app.request.attributes.get('_route') starts with 'salle' ? 'active' }}" href="{{ path('salle_index') }}">
+            <i class="bi bi-door-open"></i>Salles
+        </a>
+        <a class="nav-link {{ app.request.attributes.get('_route') starts with 'soutenance' ? 'active' }}" href="{{ path('soutenance_index') }}">
+            <i class="bi bi-calendar-check"></i>Soutenances
+        </a>
+        <a class="nav-link" href="{{ path('app_logout') }}">
+            <i class="bi bi-box-arrow-right"></i>Déconnexion
+        </a>
+    </nav>
+</div>

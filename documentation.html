@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Documentation Technique — SoutenancePro</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; color: #2c2c2c; font-size: 13px; line-height: 1.6; }
+
+  /* COUVERTURE */
+  .cover {
+    height: 100vh; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center;
+    background: linear-gradient(135deg, #4A3728, #6F4E37);
+    color: white; page-break-after: always;
+  }
+  .cover h1 { font-size: 42px; font-weight: 800; letter-spacing: 2px; margin-bottom: 10px; }
+  .cover h2 { font-size: 20px; font-weight: 300; opacity: 0.85; margin-bottom: 40px; }
+  .cover .badge-cover {
+    background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3);
+    padding: 8px 24px; border-radius: 50px; font-size: 13px; margin-bottom: 60px;
+  }
+  .cover .meta { font-size: 14px; opacity: 0.7; line-height: 2; }
+
+  /* SECTIONS */
+  .section { padding: 40px 60px; page-break-after: always; }
+  .section:last-child { page-break-after: auto; }
+  h2.section-title {
+    font-size: 22px; color: #4A3728; border-bottom: 3px solid #6F4E37;
+    padding-bottom: 8px; margin-bottom: 24px;
+  }
+  h3 { font-size: 15px; color: #6F4E37; margin: 20px 0 10px; }
+  p { margin-bottom: 10px; }
+
+  /* TABLE DES MATIÈRES */
+  .toc { list-style: none; }
+  .toc li { padding: 6px 0; border-bottom: 1px dotted #ccc; display: flex; justify-content: space-between; }
+  .toc li span { color: #6F4E37; font-weight: 600; }
+
+  /* CARDS TECHNO */
+  .tech-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0; }
+  .tech-card {
+    background: #fdf8f5; border: 1px solid #e8ddd6; border-radius: 8px;
+    padding: 14px; text-align: center;
+  }
+  .tech-card .name { font-weight: 700; color: #4A3728; font-size: 14px; }
+  .tech-card .ver { font-size: 11px; color: #888; margin-top: 2px; }
+
+  /* ENTITÉS */
+  .entity-block {
+    background: #fdf8f5; border: 1px solid #e8ddd6; border-left: 4px solid #6F4E37;
+    border-radius: 6px; padding: 16px; margin-bottom: 16px;
+  }
+  .entity-block h4 { font-size: 14px; color: #4A3728; margin-bottom: 8px; }
+  table.fields { width: 100%; border-collapse: collapse; font-size: 12px; }
+  table.fields th { background: #6F4E37; color: white; padding: 6px 10px; text-align: left; }
+  table.fields td { padding: 5px 10px; border-bottom: 1px solid #f0e8e0; }
+  table.fields tr:nth-child(even) td { background: #faf5f0; }
+  .type-badge {
+    display: inline-block; background: #e8ddd6; color: #4A3728;
+    padding: 1px 8px; border-radius: 4px; font-size: 11px; font-family: monospace;
+  }
+
+  /* RELATIONS */
+  .relation-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .relation-table th { background: #4A3728; color: white; padding: 8px 12px; text-align: left; }
+  .relation-table td { padding: 7px 12px; border-bottom: 1px solid #e8ddd6; }
+  .relation-table tr:nth-child(even) td { background: #fdf8f5; }
+  .rel-badge {
+    display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 600;
+  }
+  .one-to-one { background: #d4edda; color: #155724; }
+  .many-to-one { background: #cce5ff; color: #004085; }
+
+  /* UML */
+  .uml-container {
+    background: #fdf8f5; border: 1px solid #e8ddd6; border-radius: 8px;
+    padding: 24px; font-family: monospace; font-size: 11px;
+    line-height: 1.8; white-space: pre;
+  }
+  .uml-box {
+    display: inline-block; border: 2px solid #6F4E37; border-radius: 4px;
+    min-width: 180px; margin: 8px;
+  }
+  .uml-box .uml-title {
+    background: #6F4E37; color: white; padding: 4px 12px;
+    font-weight: 700; font-size: 12px; text-align: center;
+  }
+  .uml-box .uml-fields { padding: 8px 12px; font-size: 11px; }
+  .uml-box .uml-fields div { padding: 2px 0; border-bottom: 1px solid #f0e8e0; }
+  .uml-box .uml-fields div:last-child { border: none; }
+  .uml-diagram {
+    display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; justify-content: center;
+    margin: 20px 0;
+  }
+  .uml-relation {
+    background: #fdf8f5; border: 1px solid #e8ddd6; border-radius: 6px;
+    padding: 12px 16px; font-size: 12px; margin-bottom: 8px;
+  }
+  .arrow { color: #6F4E37; font-weight: bold; }
+
+  /* FONCTIONNALITES */
+  .feature-list { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .feature-list li { padding: 8px 12px; background: #fdf8f5; border-radius: 6px; border-left: 3px solid #6F4E37; font-size: 12px; }
+  .feature-list li::before { content: "✓ "; color: #6F4E37; font-weight: 700; }
+
+  /* REGLES */
+  .rule-list { list-style: none; }
+  .rule-list li {
+    padding: 10px 14px; background: #fdf8f5; border: 1px solid #e8ddd6;
+    border-radius: 6px; margin-bottom: 8px; font-size: 12px;
+  }
+  .rule-list li::before { content: "⚠ "; color: #b8860b; }
+
+  /* MENUS */
+  .menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .menu-box { border: 1px solid #e8ddd6; border-radius: 8px; overflow: hidden; }
+  .menu-box .menu-title { background: #6F4E37; color: white; padding: 8px 14px; font-weight: 700; font-size: 13px; }
+  .menu-box ul { list-style: none; padding: 12px 14px; }
+  .menu-box ul li { padding: 5px 0; border-bottom: 1px solid #f0e8e0; font-size: 12px; }
+  .menu-box ul li:last-child { border: none; }
+  .menu-box ul li::before { content: "• "; color: #6F4E37; }
+
+  /* SCREENSHOT placeholder */
+  .screenshot-placeholder {
+    background: #f5f0eb; border: 2px dashed #c8b8a8; border-radius: 8px;
+    height: 180px; display: flex; align-items: center; justify-content: center;
+    color: #a0896e; font-size: 13px; margin-bottom: 12px;
+  }
+  .screenshot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  /* GIT */
+  .git-box {
+    background: #24292e; color: #f6f8fa; border-radius: 8px;
+    padding: 20px 24px; font-family: monospace; font-size: 13px;
+  }
+  .git-box .label { color: #58a6ff; margin-bottom: 6px; }
+  .git-box .value { color: #f6f8fa; word-break: break-all; }
+
+  @media print {
+    body { font-size: 12px; }
+    .cover { height: 100vh; }
+    .section { padding: 30px 50px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════
+     COUVERTURE
+═══════════════════════════════════════════════ -->
+<div class="cover">
+  <h1>SoutenancePro</h1>
+  <h2>Système de gestion des soutenances de fin d'études</h2>
+  <div class="badge-cover">Documentation Technique</div>
+  <div class="meta">
+    <div><strong>Module :</strong> IT232 — Examen Final</div>
+    <div><strong>Auteur :</strong> AWESSO Essodon Georges</div>
+    <div><strong>Date :</strong> Juin 2026</div>
+    <div><strong>Framework :</strong> Symfony 7.2 · PHP · PostgreSQL</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     TABLE DES MATIÈRES
+═══════════════════════════════════════════════ -->
+<div class="section">
+  <h2 class="section-title">Table des matières</h2>
+  <ul class="toc">
+    <li>1. Présentation du projet <span>3</span></li>
+    <li>2. Stack technique <span>3</span></li>
+    <li>3. Diagramme de classes UML <span>4</span></li>
+    <li>4. Description des entités <span>5</span></li>
+    <li>5. Description des relations <span>6</span></li>
+    <li>6. Règles de gestion <span>7</span></li>
+    <li>7. Architecture de l'application <span>7</span></li>
+    <li>8. Captures d'écran principales <span>8</span></li>
+    <li>9. Lien Git du projet <span>9</span></li>
+  </ul>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     1. PRÉSENTATION
+═══════════════════════════════════════════════ -->
+<div class="section">
+  <h2 class="section-title">1. Présentation du projet</h2>
+
+  <p><strong>SoutenancePro</strong> est une application web développée avec le framework <strong>Symfony 7.2</strong> permettant de gérer l'organisation des soutenances de fin d'études dans un établissement d'enseignement supérieur.</p>
+
+  <h3>Objectifs</h3>
+  <p>L'application permet à un <strong>administrateur</strong> de gérer l'ensemble des données (étudiants, enseignants, salles, soutenances) et à un <strong>enseignant</strong> de consulter ses soutenances et sa participation aux jurys.</p>
+
+  <h3>Fonctionnalités principales</h3>
+  <ul class="feature-list">
+    <li>Authentification email/mot de passe</li>
+    <li>Connexion via Google OAuth 2.0</li>
+    <li>Inscription enseignant avec validation</li>
+    <li>Création admin via commande terminal</li>
+    <li>CRUD complet des étudiants</li>
+    <li>CRUD complet des enseignants</li>
+    <li>CRUD complet des salles</li>
+    <li>Programmation des soutenances</li>
+    <li>Recherche étudiants par nom</li>
+    <li>Recherche soutenances par date</li>
+    <li>Détection des conflits de salle</li>
+    <li>Détection des conflits d'enseignant</li>
+    <li>Dashboard admin avec statistiques</li>
+    <li>Dashboard enseignant personnalisé</li>
+    <li>Espace étudiant (soutenance assignée)</li>
+    <li>Messages d'erreur en français</li>
+  </ul>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     2. STACK TECHNIQUE
+═══════════════════════════════════════════════ -->
+<div class="section">
+  <h2 class="section-title">2. Stack technique</h2>
+  <div class="tech-grid">
+    <div class="tech-card">
+      <div class="name">PHP</div>
+      <div class="ver">8.2+</div>
+    </div>
+    <div class="tech-card">
+      <div class="name">Symfony</div>
+      <div class="ver">7.2.9</div>
+    </div>
+    <div class="tech-card">
+      <div class="name">Doctrine ORM</div>
+      <div class="ver">3.x</div>
+    </div>
+    <div class="tech-card">
+      <div class="name">PostgreSQL</div>
+      <div class="ver">16</div>
+    </div>
+    <div class="tech-card">
+      <div class="name">Bootstrap</div>
+      <div class="ver">5.3</div>
+    </div>
+    <div class="tech-card">
+      <div class="name">Bootstrap Icons</div>
+      <div class="ver">1.11</div>
+    </div>
+    <div class="tech-card">
+      <div class="name">Twig</div>
+      <div class="ver">3.x</div>
+    </div>
+    <div class="tech-card">
+      <div class="name">KnpU OAuth2</div>
+      <div class="ver">Google Client</div>
+    </div>
+    <div class="tech-card">
+      <div class="name">Symfony Security</div>
+      <div class="ver">7.x</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     3. DIAGRAMME UML
+═══════════════════════════════════════════════ -->
+<div class="section">
+  <h2 class="section-title">3. Diagramme de classes UML</h2>
+
+  <div class="uml-diagram">
+
+    <div class="uml-box">
+      <div class="uml-title">User</div>
+      <div class="uml-fields">
+        <div>- id : int</div>
+        <div>- nom : string</div>
+        <div>- prenom : string</div>
+        <div>- email : string</div>
+        <div>- password : string</div>
+        <div>- roles : array</div>
+        <div>- googleId : string</div>
+      </div>
+    </div>
+
+    <div class="uml-box">
+      <div class="uml-title">Etudiant</div>
+      <div class="uml-fields">
+        <div>- id : int</div>
+        <div>- nom : string</div>
+        <div>- prenom : string</div>
+        <div>- email : string</div>
+        <div>- filiere : string</div>
+        <div>- themeMemoire : string</div>
+      </div>
+    </div>
+
+    <div class="uml-box">
+      <div class="uml-title">Enseignant</div>
+      <div class="uml-fields">
+        <div>- id : int</div>
+        <div>- nom : string</div>
+        <div>- prenom : string</div>
+        <div>- email : string</div>
+        <div>- specialite : string</div>
+      </div>
+    </div>
+
+    <div class="uml-box">
+      <div class="uml-title">Salle</div>
+      <div class="uml-fields">
+        <div>- id : int</div>
+        <div>- code : string</div>
+        <div>- capacite : int</div>
+        <div>- localisation : string</div>
+      </div>
+    </div>
+
+    <div class="uml-box" style="border-color:#4A3728;">
+      <div class="uml-title" style="background:#4A3728;">Soutenance</div>
+      <div class="uml-fields">
+        <div>- id : int</div>
+        <div>- date : Date</div>
+        <div>- heure : Time</div>
+        <div>- description : text</div>
+        <div style="color:#6F4E37;">─────────────</div>
+        <div>- etudiant : Etudiant</div>
+        <div>- president : Enseignant</div>
+        <div>- rapporteur : Enseignant</div>
+        <div>- examinateur : Enseignant</div>
+        <div>- salle : Salle</div>
+      </div>
+    </div>
+
+  </div>
+
+  <h3>Relations</h3>
+  <div class="uml-relation">
+    <span class="arrow">Soutenance ──[1..1]──&gt;</span> <strong>Etudiant</strong> &nbsp;(OneToOne — un étudiant n'a qu'une seule soutenance)
+  </div>
+  <div class="uml-relation">
+    <span class="arrow">Soutenance ──[N..1]──&gt;</span> <strong>Enseignant (president)</strong> &nbsp;(ManyToOne)
+  </div>
+  <div class="uml-relation">
+    <span class="arrow">Soutenance ──[N..1]──&gt;</span> <strong>Enseignant (rapporteur)</strong> &nbsp;(ManyToOne)
+  </div>
+  <div class="uml-relation">
+    <span class="arrow">Soutenance ──[N..1]──&gt;</span> <strong>Enseignant (examinateur)</strong> &nbsp;(ManyToOne)
+  </div>
+  <div class="uml-relation">
+    <span class="arrow">Soutenance ──[N..1]──&gt;</span> <strong>Salle</strong> &nbsp;(ManyToOne)
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     4. DESCRIPTION DES ENTITÉS
+═══════════════════════════════════════════════ -->
+<div class="section">
+  <h2 class="section-title">4. Description des entités</h2>
+
+  <div class="entity-block">
+    <h4>User — Utilisateur du système</h4>
+    <table class="fields">
+      <tr><th>Champ</th><th>Type</th><th>Description</th></tr>
+      <tr><td>id</td><td><span class="type-badge">int</span></td><td>Identifiant auto-généré</td></tr>
+      <tr><td>nom</td><td><span class="type-badge">string(100)</span></td><td>Nom de famille</td></tr>
+      <tr><td>prenom</td><td><span class="type-badge">string(100)</span></td><td>Prénom</td></tr>
+      <tr><td>email</td><td><span class="type-badge">string(180)</span></td><td>Email unique — identifiant de connexion</td></tr>
+      <tr><td>password</td><td><span class="type-badge">string</span></td><td>Mot de passe hashé (nullable pour comptes Google)</td></tr>
+      <tr><td>roles</td><td><span class="type-badge">array</span></td><td>ROLE_ADMIN, ROLE_ENSEIGNANT ou ROLE_ETUDIANT</td></tr>
+      <tr><td>googleId</td><td><span class="type-badge">string(255)</span></td><td>Identifiant Google OAuth (nullable)</td></tr>
+    </table>
+  </div>
+
+  <div class="entity-block">
+    <h4>Etudiant — Données de l'étudiant</h4>
+    <table class="fields">
+      <tr><th>Champ</th><th>Type</th><th>Description</th></tr>
+      <tr><td>id</td><td><span class="type-badge">int</span></td><td>Identifiant auto-généré</td></tr>
+      <tr><td>nom</td><td><span class="type-badge">string(100)</span></td><td>Nom de famille</td></tr>
+      <tr><td>prenom</td><td><span class="type-badge">string(100)</span></td><td>Prénom</td></tr>
+      <tr><td>email</td><td><span class="type-badge">string(255)</span></td><td>Email unique</td></tr>
+      <tr><td>filiere</td><td><span class="type-badge">string(60)</span></td><td>Filière d'études (ex: Informatique)</td></tr>
+      <tr><td>themeMemoire</td><td><span class="type-badge">string(500)</span></td><td>Titre ou sujet du mémoire de fin d'études</td></tr>
+    </table>
+  </div>
+
+  <div class="entity-block">
+    <h4>Enseignant — Données de l'enseignant</h4>
+    <table class="fields">
+      <tr><th>Champ</th><th>Type</th><th>Description</th></tr>
+      <tr><td>id</td><td><span class="type-badge">int</span></td><td>Identifiant auto-généré</td></tr>
+      <tr><td>nom</td><td><span class="type-badge">string(100)</span></td><td>Nom de famille</td></tr>
+      <tr><td>prenom</td><td><span class="type-badge">string(100)</span></td><td>Prénom</td></tr>
+      <tr><td>email</td><td><span class="type-badge">string(255)</span></td><td>Email unique</td></tr>
+      <tr><td>specialite</td><td><span class="type-badge">string(255)</span></td><td>Domaine de spécialisation</td></tr>
+    </table>
+  </div>
+
+  <div class="entity-block">
+    <h4>Salle — Salle de soutenance</h4>
+    <table class="fields">
+      <tr><th>Champ</th><th>Type</th><th>Description</th></tr>
+      <tr><td>id</td><td><span class="type-badge">int</span></td><td>Identifiant auto-généré</td></tr>
+      <tr><td>code</td><td><span class="type-badge">string(20)</span></td><td>Code unique de la salle (ex: A101)</td></tr>
+      <tr><td>capacite</td><td><span class="type-badge">int</span></td><td>Nombre de places disponibles</td></tr>
+      <tr><td>localisation</td><td><span class="type-badge">string(255)</span></td><td>Description de l'emplacement physique</td></tr>
+    </table>
+  </div>
+
+  <div class="entity-block">
+    <h4>Soutenance — Soutenance de fin d'études</h4>
+    <table class="fields">
+      <tr><th>Champ</th><th>Type</th><th>Description</th></tr>
+      <tr><td>id</td><td><span class="type-badge">int</span></td><td>Identifiant auto-généré</td></tr>
+      <tr><td>date</td><td><span class="type-badge">Date</span></td><td>Date de la soutenance (≥ aujourd'hui)</td></tr>
+      <tr><td>heure</td><td><span class="type-badge">Time</span></td><td>Heure de début</td></tr>
+      <tr><td>description</td><td><span class="type-badge">text</span></td><td>Informations complémentaires (optionnel)</td></tr>
+      <tr><td>etudiant</td><td><span class="type-badge">Etudiant</span></td><td>L'étudiant qui soutient (OneToOne)</td></tr>
+      <tr><td>president</td><td><span class="type-badge">Enseignant</span></td><td>Président du jury (ManyToOne)</td></tr>
+      <tr><td>rapporteur</td><td><span class="type-badge">Enseignant</span></td><td>Rapporteur du jury (ManyToOne)</td></tr>
+      <tr><td>examinateur</td><td><span class="type-badge">Enseignant</span></td><td>Examinateur du jury (ManyToOne)</td></tr>
+      <tr><td>salle</td><td><span class="type-badge">Salle</span></td><td>Salle affectée (ManyToOne)</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     5. RELATIONS
+═══════════════════════════════════════════════ -->
+<div class="section">
+  <h2 class="section-title">5. Description des relations</h2>
+
+  <table class="relation-table">
+    <tr>
+      <th>Entité source</th>
+      <th>Type</th>
+      <th>Entité cible</th>
+      <th>Attribut</th>
+      <th>Description</th>
+    </tr>
+    <tr>
+      <td><strong>Soutenance</strong></td>
+      <td><span class="rel-badge one-to-one">OneToOne</span></td>
+      <td><strong>Etudiant</strong></td>
+      <td>etudiant</td>
+      <td>Un étudiant ne peut avoir qu'une seule soutenance. Contrainte unique en base.</td>
+    </tr>
+    <tr>
+      <td><strong>Soutenance</strong></td>
+      <td><span class="rel-badge many-to-one">ManyToOne</span></td>
+      <td><strong>Enseignant</strong></td>
+      <td>president</td>
+      <td>Un enseignant peut présider plusieurs jurys au fil du temps.</td>
+    </tr>
+    <tr>
+      <td><strong>Soutenance</strong></td>
+      <td><span class="rel-badge many-to-one">ManyToOne</span></td>
+      <td><strong>Enseignant</strong></td>
+      <td>rapporteur</td>
+      <td>Un enseignant peut être rapporteur dans plusieurs soutenances.</td>
+    </tr>
+    <tr>
+      <td><strong>Soutenance</strong></td>
+      <td><span class="rel-badge many-to-one">ManyToOne</span></td>
+      <td><strong>Enseignant</strong></td>
+      <td>examinateur</td>
+      <td>Un enseignant peut être examinateur dans plusieurs soutenances.</td>
+    </tr>
+    <tr>
+      <td><strong>Soutenance</strong></td>
+      <td><span class="rel-badge many-to-one">ManyToOne</span></td>
+      <td><strong>Salle</strong></td>
+      <td>salle</td>
+      <td>Une salle peut accueillir plusieurs soutenances à des moments différents.</td>
+    </tr>
+  </table>
+
+  <h3>Contraintes d'intégrité</h3>
+  <p>Toutes les clés étrangères sont définies avec <code>nullable: false</code>, ce qui garantit qu'une soutenance ne peut pas exister sans étudiant, sans membres de jury complets, ou sans salle assignée.</p>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     6. RÈGLES DE GESTION
+═══════════════════════════════════════════════ -->
+<div class="section">
+  <h2 class="section-title">6. Règles de gestion</h2>
+
+  <ul class="rule-list">
+    <li><strong>Un étudiant = une seule soutenance</strong> — relation OneToOne avec contrainte unique en base de données.</li>
+    <li><strong>Les membres du jury doivent être des enseignants existants</strong> — les listes déroulantes (EntityType) ne proposent que les enseignants enregistrés en base.</li>
+    <li><strong>Une salle doit exister avant son affectation</strong> — idem, liste déroulante EntityType.</li>
+    <li><strong>La date de soutenance doit être valide</strong> — contrainte <code>GreaterThanOrEqual('today')</code> sur l'entité Soutenance.</li>
+    <li><strong>Pas deux soutenances dans la même salle au même moment</strong> — vérification via <code>isSalleOccupee()</code> avant chaque enregistrement.</li>
+    <li><strong>Un enseignant ne peut pas être dans deux jurys à la même heure</strong> — vérification via <code>isEnseignantOccupe()</code> qui contrôle les 3 rôles (président, rapporteur, examinateur).</li>
+  </ul>
+
+  <h3>Implémentation de la détection de conflits</h3>
+  <p>La méthode privée <code>checkConflicts()</code> dans <code>SoutenanceController</code> est appelée à chaque création et modification. Elle interroge la base via deux requêtes DQL avant d'autoriser le <code>flush()</code>. Si un conflit est détecté, un message flash d'erreur est affiché et aucune donnée n'est enregistrée.</p>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     7. ARCHITECTURE
+═══════════════════════════════════════════════ -->
+<div class="section">
+  <h2 class="section-title">7. Architecture de l'application</h2>
+
+  <h3>Structure MVC Symfony</h3>
+  <p>L'application suit l'architecture <strong>MVC (Modèle-Vue-Contrôleur)</strong> imposée par Symfony :</p>
+  <ul style="margin: 10px 0 16px 20px; font-size: 12px; line-height: 2;">
+    <li><strong>Modèle</strong> — entités Doctrine dans <code>src/Entity/</code>, repositories dans <code>src/Repository/</code></li>
+    <li><strong>Vue</strong> — templates Twig dans <code>templates/</code></li>
+    <li><strong>Contrôleur</strong> — classes PHP dans <code>src/Controller/</code></li>
+  </ul>
+
+  <h3>Rôles et accès</h3>
+  <div class="menu-grid">
+    <div class="menu-box">
+      <div class="menu-title">ROLE_ADMIN — Menu</div>
+      <ul>
+        <li>Tableau de bord (4 statistiques)</li>
+        <li>Étudiants (CRUD + recherche)</li>
+        <li>Enseignants (CRUD)</li>
+        <li>Salles (CRUD)</li>
+        <li>Soutenances (CRUD + filtre date)</li>
+        <li>Déconnexion</li>
+      </ul>
+    </div>
+    <div class="menu-box">
+      <div class="menu-title">ROLE_ENSEIGNANT — Menu</div>
+      <ul>
+        <li>Tableau de bord (stats jury)</li>
+        <li>Mes soutenances</li>
+        <li>Mes jurys</li>
+        <li>Déconnexion</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 style="margin-top:16px;">Sécurité</h3>
+  <ul style="margin: 10px 0 0 20px; font-size: 12px; line-height: 2;">
+    <li>Authentification gérée par le composant <strong>Symfony Security</strong></li>
+    <li>Mots de passe hashés avec l'algorithme <strong>bcrypt</strong> (auto)</li>
+    <li>Connexion Google via <strong>OAuth 2.0</strong> (KnpU OAuth2 Client Bundle)</li>
+    <li>Tokens CSRF sur tous les formulaires de suppression</li>
+    <li>Accès contrôlé par <code>access_control</code> dans <code>security.yaml</code></li>
+  </ul>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     8. CAPTURES D'ÉCRAN
+═══════════════════════════════════════════════ -->
+<div class="section">
+  <h2 class="section-title">8. Captures d'écran principales</h2>
+  <p style="color:#888; font-style:italic; margin-bottom:16px;">Remplacer les zones ci-dessous par de vraies captures d'écran de l'application.</p>
+
+  <div class="screenshot-grid">
+    <div>
+      <div class="screenshot-placeholder">📷 Page de connexion</div>
+      <p style="text-align:center; font-size:11px; color:#888;">Page de connexion — <code>/login</code></p>
+    </div>
+    <div>
+      <div class="screenshot-placeholder">📷 Dashboard Admin</div>
+      <p style="text-align:center; font-size:11px; color:#888;">Dashboard administrateur — 4 stat cards</p>
+    </div>
+    <div>
+      <div class="screenshot-placeholder">📷 Liste des soutenances</div>
+      <p style="text-align:center; font-size:11px; color:#888;">Gestion soutenances — filtre par date</p>
+    </div>
+    <div>
+      <div class="screenshot-placeholder">📷 Formulaire soutenance</div>
+      <p style="text-align:center; font-size:11px; color:#888;">Programmer une soutenance — composition jury</p>
+    </div>
+    <div>
+      <div class="screenshot-placeholder">📷 Dashboard Enseignant</div>
+      <p style="text-align:center; font-size:11px; color:#888;">Dashboard enseignant — mes jurys</p>
+    </div>
+    <div>
+      <div class="screenshot-placeholder">📷 Compléter profil Google</div>
+      <p style="text-align:center; font-size:11px; color:#888;">Choix de rôle après connexion Google</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     9. LIEN GIT
+═══════════════════════════════════════════════ -->
+<div class="section">
+  <h2 class="section-title">9. Lien Git du projet</h2>
+
+  <div class="git-box">
+    <div class="label"># Dépôt Git</div>
+    <div class="value">https://github.com/[TON_USERNAME]/soutenance-pro</div>
+    <br>
+    <div class="label"># Cloner le projet</div>
+    <div class="value">git clone https://github.com/[TON_USERNAME]/soutenance-pro.git</div>
+    <br>
+    <div class="label"># Installation</div>
+    <div class="value">composer install<br>
+php bin/console doctrine:migrations:migrate<br>
+php bin/console app:create-superuser</div>
+  </div>
+
+  <h3 style="margin-top:20px;">Prérequis</h3>
+  <ul style="margin: 10px 0 0 20px; font-size: 12px; line-height: 2;">
+    <li>PHP 8.2 ou supérieur</li>
+    <li>PostgreSQL 14+</li>
+    <li>Composer</li>
+    <li>Configurer les variables d'environnement dans <code>.env.local</code> (DATABASE_URL, GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET)</li>
+  </ul>
+</div>
+
+</body>
+</html>

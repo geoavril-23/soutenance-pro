@@ -3,10 +3,19 @@ framework:
     secret: '%env(APP_SECRET)%'
 
     # Note that the session will be started ONLY if you read or write from it.
-    session: true
+    session:
+        cookie_lifetime: 0        # session expire à la fermeture du navigateur
+        gc_maxlifetime: 3600      # session expire après 1h d'inactivité côté serveur
+        cookie_secure: auto
+        cookie_samesite: lax
 
     #esi: true
     #fragments: true
+
+    http_client:
+        default_options:
+            verify_peer: false
+            verify_host: false
 
 when@test:
     framework:

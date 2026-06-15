@@ -1,0 +1,50 @@
+{% extends 'base.html.twig' %}
+{% block title %}Soutenance — SoutenancePro{% endblock %}
+{% block body %}
+<div class="container-fluid"><div class="row">
+{% include 'partials/sidebar_admin.html.twig' %}
+<div class="col-md-10 p-4">
+    <div class="d-flex align-items-center gap-3 mb-4">
+        <a href="{{ path('soutenance_index') }}" class="btn btn-outline-cafe btn-sm"><i class="bi bi-arrow-left"></i></a>
+        <h2 class="fw-bold mb-0" style="color:var(--cafe-dark);"><i class="bi bi-calendar-check me-2"></i>Détail de la soutenance</h2>
+    </div>
+    <div class="card" style="max-width:700px;">
+        <div class="card-header-cafe d-flex justify-content-between align-items-center">
+            <span><i class="bi bi-mortarboard me-2"></i>{{ soutenance.etudiant.prenom }} {{ soutenance.etudiant.nom }}</span>
+            <a href="{{ path('soutenance_edit', {id: soutenance.id}) }}" class="btn btn-sm btn-outline-light"><i class="bi bi-pencil me-1"></i>Modifier</a>
+        </div>
+        <div class="card-body p-4">
+            <div class="row g-3 mb-4">
+                <div class="col-md-4">
+                    <p class="text-muted small mb-1">Date</p>
+                    <p class="fw-semibold fs-5">{{ soutenance.date|date('d/m/Y') }}</p>
+                </div>
+                <div class="col-md-4">
+                    <p class="text-muted small mb-1">Heure</p>
+                    <p class="fw-semibold fs-5">{{ soutenance.heure|date('H:i') }}</p>
+                </div>
+                <div class="col-md-4">
+                    <p class="text-muted small mb-1">Salle</p>
+                    <p class="fw-semibold fs-5"><span class="badge-cafe">{{ soutenance.salle.code }}</span></p>
+                </div>
+            </div>
+            <hr>
+            <p class="fw-bold mb-3" style="color:var(--cafe);">Étudiant</p>
+            <p class="mb-1"><strong>{{ soutenance.etudiant.prenom }} {{ soutenance.etudiant.nom }}</strong> — {{ soutenance.etudiant.filiere }}</p>
+            <p class="text-muted small mb-3">{{ soutenance.etudiant.themeMemoire }}</p>
+            <hr>
+            <p class="fw-bold mb-3" style="color:var(--cafe);">Jury</p>
+            <div class="row g-2">
+                <div class="col-md-4"><span class="badge-cafe me-1">Président</span> {{ soutenance.president.prenom }} {{ soutenance.president.nom }}</div>
+                <div class="col-md-4"><span class="badge-cafe me-1">Rapporteur</span> {{ soutenance.rapporteur.prenom }} {{ soutenance.rapporteur.nom }}</div>
+                <div class="col-md-4"><span class="badge-cafe me-1">Examinateur</span> {{ soutenance.examinateur.prenom }} {{ soutenance.examinateur.nom }}</div>
+            </div>
+            {% if soutenance.description %}
+                <hr>
+                <p class="fw-bold mb-2" style="color:var(--cafe);">Description</p>
+                <p class="text-muted">{{ soutenance.description }}</p>
+            {% endif %}
+        </div>
+    </div>
+</div></div></div>
+{% endblock %}

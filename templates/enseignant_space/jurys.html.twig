@@ -1,0 +1,61 @@
+{% extends 'base.html.twig' %}
+{% block title %}Mes jurys — SoutenancePro{% endblock %}
+{% block body %}
+<div class="container-fluid"><div class="row">
+{% include 'partials/sidebar_enseignant.html.twig' %}
+<div class="col-md-10 p-4">
+    <h2 class="fw-bold mb-4" style="color:var(--cafe-dark);">
+        <i class="bi bi-people me-2"></i>Mes jurys
+    </h2>
+    <div class="card">
+        <div class="card-header-cafe">
+            <i class="bi bi-list me-2"></i>Jurys auxquels je participe
+            <span class="badge bg-light text-dark ms-2">{{ soutenances|length }}</span>
+        </div>
+        <div class="card-body p-0">
+            {% if soutenances is empty %}
+                <div class="p-4 text-center text-muted">
+                    <i class="bi bi-inbox fs-1 d-block mb-2"></i>
+                    Vous ne participez à aucun jury.
+                </div>
+            {% else %}
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th>Étudiant</th>
+                        <th>Filière</th>
+                        <th>Thème du mémoire</th>
+                        <th>Date</th>
+                        <th>Heure</th>
+                        <th>Salle</th>
+                        <th>Mon rôle</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for s in soutenances %}
+                <tr>
+                    <td class="fw-semibold">{{ s.etudiant.prenom }} {{ s.etudiant.nom }}</td>
+                    <td><span class="badge-cafe">{{ s.etudiant.filiere }}</span></td>
+                    <td class="text-muted small" style="max-width:200px;">
+                        {{ s.etudiant.themeMemoire|length > 60
+                            ? s.etudiant.themeMemoire|slice(0,60) ~ '…'
+                            : s.etudiant.themeMemoire }}
+                    </td>
+                    <td>{{ s.date|date('d/m/Y') }}</td>
+                    <td>{{ s.heure|date('H:i') }}</td>
+                    <td>{{ s.salle.code }}</td>
+                    <td>
+                        {% if s.president.email   == email %}<span class="badge bg-warning text-dark">Président du jury</span>
+                        {% elseif s.rapporteur.email  == email %}<span class="badge bg-info text-dark">Rapporteur</span>
+                        {% elseif s.examinateur.email == email %}<span class="badge bg-secondary">Examinateur</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+            {% endif %}
+        </div>
+    </div>
+</div></div></div>
+{% endblock %}

@@ -1,0 +1,106 @@
+{% extends 'base.html.twig' %}
+{% block title %}Mon espace — SoutenancePro{% endblock %}
+{% block body %}
+<div class="min-vh-100" style="background:#f8f5f2;">
+<div class="container py-5" style="max-width:760px;">
+
+    <div class="text-center mb-4">
+        <div class="rounded-circle d-inline-flex align-items-center justify-content-center mb-3"
+             style="width:72px;height:72px;background:linear-gradient(135deg,var(--cafe),var(--cafe-dark));">
+            <i class="bi bi-mortarboard-fill text-white" style="font-size:2rem;"></i>
+        </div>
+        <h3 class="fw-bold" style="color:var(--cafe-dark);">
+            {{ app.user.prenom }} {{ app.user.nom }}
+        </h3>
+        <span class="badge" style="background:var(--cafe-light);color:var(--cafe-dark);">Étudiant</span>
+        <div class="text-muted small mt-1">{{ app.user.email }}</div>
+    </div>
+
+    {% if soutenance %}
+        <div class="card shadow-sm mb-4">
+            <div class="card-header-cafe">
+                <i class="bi bi-calendar-check me-2"></i>Ma soutenance
+            </div>
+            <div class="card-body p-4">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <div class="p-3 rounded-3" style="background:var(--cafe-pale);">
+                            <small class="text-muted d-block mb-1"><i class="bi bi-calendar3 me-1"></i>Date</small>
+                            <strong>{{ soutenance.date|date('d/m/Y') }}</strong>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="p-3 rounded-3" style="background:var(--cafe-pale);">
+                            <small class="text-muted d-block mb-1"><i class="bi bi-clock me-1"></i>Heure</small>
+                            <strong>{{ soutenance.heure|date('H:i') }}</strong>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="p-3 rounded-3" style="background:var(--cafe-pale);">
+                            <small class="text-muted d-block mb-1"><i class="bi bi-door-open me-1"></i>Salle</small>
+                            <strong>{{ soutenance.salle.code }}</strong>
+                            <span class="text-muted small"> — {{ soutenance.salle.localisation }}</span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="p-3 rounded-3" style="background:var(--cafe-pale);">
+                            <small class="text-muted d-block mb-1"><i class="bi bi-book me-1"></i>Filière</small>
+                            <strong>{{ soutenance.etudiant.filiere }}</strong>
+                        </div>
+                    </div>
+                    {% if soutenance.description %}
+                    <div class="col-12">
+                        <div class="p-3 rounded-3" style="background:var(--cafe-pale);">
+                            <small class="text-muted d-block mb-1"><i class="bi bi-chat-text me-1"></i>Description</small>
+                            {{ soutenance.description }}
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <div class="card shadow-sm">
+            <div class="card-header-cafe">
+                <i class="bi bi-people me-2"></i>Composition du jury
+            </div>
+            <div class="card-body p-0">
+                <table class="table mb-0">
+                    <tbody>
+                        <tr>
+                            <td class="ps-4"><span class="badge bg-warning text-dark">Président</span></td>
+                            <td class="fw-semibold">{{ soutenance.president.prenom }} {{ soutenance.president.nom }}</td>
+                            <td class="text-muted small">{{ soutenance.president.specialite }}</td>
+                        </tr>
+                        <tr>
+                            <td class="ps-4"><span class="badge bg-info text-dark">Rapporteur</span></td>
+                            <td class="fw-semibold">{{ soutenance.rapporteur.prenom }} {{ soutenance.rapporteur.nom }}</td>
+                            <td class="text-muted small">{{ soutenance.rapporteur.specialite }}</td>
+                        </tr>
+                        <tr>
+                            <td class="ps-4"><span class="badge bg-secondary">Examinateur</span></td>
+                            <td class="fw-semibold">{{ soutenance.examinateur.prenom }} {{ soutenance.examinateur.nom }}</td>
+                            <td class="text-muted small">{{ soutenance.examinateur.specialite }}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    {% else %}
+        <div class="card shadow-sm text-center p-5">
+            <i class="bi bi-hourglass-split fs-1 d-block mb-3" style="color:var(--cafe-light);"></i>
+            <h5 class="fw-bold" style="color:var(--cafe-dark);">Aucune soutenance programmée</h5>
+            <p class="text-muted">Votre soutenance n'a pas encore été planifiée. Revenez consulter cette page ultérieurement.</p>
+        </div>
+    {% endif %}
+
+    <div class="text-center mt-4">
+        <a href="{{ path('app_logout') }}" class="btn btn-outline-secondary rounded-pill">
+            <i class="bi bi-box-arrow-right me-1"></i>Déconnexion
+        </a>
+    </div>
+
+</div>
+</div>
+{% endblock %}

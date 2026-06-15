@@ -1,24 +1,136 @@
 <!DOCTYPE html>
-<html>
-    <head>
-        <meta charset="UTF-8">
-        <title>{% block title %}Welcome!{% endblock %}</title>
-        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
-        {% block stylesheets %}
-        {% endblock %}
-
-        {% block javascripts %}
-            {% block importmap %}{{ importmap('app') }}{% endblock %}
-        {% endblock %}
-
-        {% set frankenphpHotReload = app.request.server.get('FRANKENPHP_HOT_RELOAD') %}
-        {% if frankenphpHotReload %}
-        <meta name="frankenphp-hot-reload:url" content="{{ frankenphpHotReload }}">
-        <script src="https://cdn.jsdelivr.net/npm/idiomorph"></script>
-        <script src="https://cdn.jsdelivr.net/npm/frankenphp-hot-reload/+esm" type="module"></script>
-        {% endif %}
-    </head>
-    <body>
-        {% block body %}{% endblock %}
-    </body>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}SoutenancePro{% endblock %}</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>🎓</text></svg>">
+    <link href="/bootstrap.min.css" rel="stylesheet">
+    <link href="/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        :root {
+            --cafe:       #6F4E37;
+            --cafe-dark:  #4A3728;
+            --cafe-light: #D2A679;
+            --cafe-pale:  #F5EFE6;
+            --cafe-bg:    #EDE0D4;
+        }
+        body {
+            background: linear-gradient(135deg, #EDE0D4 0%, #F5EFE6 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', sans-serif;
+            font-size: 0.92rem;
+            color: #2c1a0e;
+        }
+        /* Sidebar */
+        .sidebar {
+            background: linear-gradient(180deg, var(--cafe-dark) 0%, #2c1a0e 100%);
+            min-height: 100vh;
+            padding-top: 24px;
+            box-shadow: 4px 0 18px rgba(44,26,14,0.12);
+        }
+        .sidebar-brand {
+            text-align: center;
+            padding-bottom: 24px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            margin-bottom: 16px;
+        }
+        .sidebar-brand i  { font-size: 2rem; color: var(--cafe-light); }
+        .sidebar-brand p  { color: #f5efe6; font-size: 0.8rem; margin: 4px 0 0; }
+        .sidebar-brand .user-name { color: var(--cafe-light); font-weight: 600; font-size: 0.85rem; }
+        .sidebar .nav-link {
+            color: #e8d5c4;
+            padding: 9px 18px;
+            border-radius: 10px;
+            margin: 2px 10px;
+            font-size: 0.87rem;
+            transition: all 0.2s;
+        }
+        .sidebar .nav-link:hover, .sidebar .nav-link.active {
+            background: linear-gradient(90deg, var(--cafe) 0%, var(--cafe-light) 100%);
+            color: white;
+        }
+        .sidebar .nav-link i { margin-right: 8px; width: 16px; }
+        .sidebar-section {
+            color: rgba(255,255,255,0.4);
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            padding: 12px 28px 4px;
+        }
+        /* Cards */
+        .card {
+            border: none;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(111,78,55,0.10);
+            background: white;
+            overflow: hidden;
+        }
+        .card-header-cafe {
+            background: linear-gradient(135deg, var(--cafe) 0%, var(--cafe-dark) 100%);
+            color: white;
+            padding: 14px 20px;
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+        /* Stat cards */
+        .stat-card {
+            border-radius: 16px;
+            padding: 24px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        .stat-card .stat-icon {
+            font-size: 3rem;
+            opacity: 0.2;
+            position: absolute;
+            right: 16px;
+            bottom: 8px;
+        }
+        .stat-card .stat-value { font-size: 2.2rem; font-weight: 700; }
+        .stat-card .stat-label { font-size: 0.85rem; opacity: 0.85; }
+        /* Buttons */
+        .btn-cafe {
+            background: linear-gradient(135deg, var(--cafe) 0%, var(--cafe-dark) 100%);
+            color: white; border: none; border-radius: 20px;
+            padding: 6px 20px; font-size: 0.85rem; transition: all 0.2s;
+        }
+        .btn-cafe:hover { opacity: 0.9; color: white; transform: translateY(-1px); }
+        .btn-outline-cafe {
+            border: 1.5px solid var(--cafe); color: var(--cafe);
+            background: transparent; border-radius: 20px;
+            padding: 5px 16px; font-size: 0.85rem; transition: all 0.2s;
+        }
+        .btn-outline-cafe:hover { background: var(--cafe); color: white; }
+        /* Table */
+        .table thead {
+            background: linear-gradient(90deg, var(--cafe) 0%, var(--cafe-dark) 100%);
+            color: white; font-size: 0.83rem;
+        }
+        .table thead th { border: none; padding: 10px 14px; font-weight: 600; }
+        .table tbody td { padding: 9px 14px; vertical-align: middle; font-size: 0.87rem; }
+        .table-hover tbody tr:hover { background: var(--cafe-pale); }
+        /* Badges */
+        .badge-cafe { background: var(--cafe-light); color: var(--cafe-dark); border-radius: 10px; padding: 4px 10px; font-size: 0.77rem; font-weight: 600; }
+        /* Forms */
+        .form-control, .form-select {
+            border-radius: 10px; border: 1.5px solid #ddd0c8;
+            font-size: 0.88rem; padding: 8px 14px; transition: border-color 0.2s;
+        }
+        .form-control:focus, .form-select:focus {
+            border-color: var(--cafe-light);
+            box-shadow: 0 0 0 3px rgba(111,78,55,0.10);
+        }
+        /* Alerts */
+        .alert-success { background: #f0faf0; border: 1px solid #b6e2b6; border-radius: 10px; color: #2d6a2d; }
+        .alert-danger  { background: #fff0f0; border: 1px solid #f5c6cb; border-radius: 10px; color: #842029; }
+    </style>
+    {% block stylesheets %}{% endblock %}
+</head>
+<body>
+{% block body %}{% endblock %}
+<script src="/bootstrap.bundle.min.js"></script>
+{% block javascripts %}{% endblock %}
+</body>
 </html>

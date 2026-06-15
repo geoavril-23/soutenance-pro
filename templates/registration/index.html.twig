@@ -1,0 +1,60 @@
+{% extends 'base.html.twig' %}
+{% block title %}Créer un compte — SoutenancePro{% endblock %}
+
+{% block body %}
+<div class="min-vh-100 d-flex align-items-center justify-content-center" style="background:linear-gradient(135deg,#4A3728 0%,#6F4E37 100%);">
+    <div class="card shadow-lg" style="width:480px;">
+        <div class="text-center py-4 px-4" style="background:linear-gradient(135deg,var(--cafe) 0%,var(--cafe-dark) 100%);border-radius:16px 16px 0 0;">
+            <i class="bi bi-person-plus-fill text-white" style="font-size:2.5rem;"></i>
+            <h4 class="text-white fw-bold mt-2 mb-0">Créer un compte enseignant</h4>
+            <small class="text-white opacity-75">SoutenancePro</small>
+        </div>
+        <div class="card-body p-4">
+
+            {% if erreur %}
+                <div class="alert alert-danger fw-semibold" style="border-left:4px solid #842029;">
+                    <i class="bi bi-x-circle me-2"></i>{{ erreur }}
+                </div>
+            {% endif %}
+
+            <form method="POST" action="{{ path('app_register') }}">
+                <div class="row g-3 mb-3">
+                    <div class="col-6">
+                        <label class="form-label fw-semibold">Nom</label>
+                        <input type="text" name="nom" class="form-control" placeholder="Dupont" value="{{ old.nom ?? '' }}">
+                    </div>
+                    <div class="col-6">
+                        <label class="form-label fw-semibold">Prénom</label>
+                        <input type="text" name="prenom" class="form-control" placeholder="Jean" value="{{ old.prenom ?? '' }}">
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Email</label>
+                    <input type="email" name="email" class="form-control" placeholder="votre@email.com" value="{{ old.email ?? '' }}">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Spécialité</label>
+                    <input type="text" name="specialite" class="form-control" placeholder="Ex: Informatique, Réseaux..." value="{{ old.specialite ?? '' }}">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Mot de passe</label>
+                    <input type="password" name="password" class="form-control" placeholder="••••••••">
+                </div>
+                <div class="mb-4">
+                    <label class="form-label fw-semibold">Confirmer le mot de passe</label>
+                    <input type="password" name="password2" class="form-control" placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn btn-cafe w-100 py-2 fw-semibold">
+                    <i class="bi bi-person-check me-2"></i>Créer mon compte
+                </button>
+            </form>
+
+            <hr class="my-3">
+            <div class="text-center">
+                <span class="text-muted small">Déjà un compte ?</span>
+                <a href="{{ path('app_login') }}" class="ms-1 small fw-semibold" style="color:var(--cafe);">Se connecter</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

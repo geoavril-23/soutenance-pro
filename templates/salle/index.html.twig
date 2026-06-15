@@ -1,0 +1,42 @@
+{% extends 'base.html.twig' %}
+{% block title %}Salles — SoutenancePro{% endblock %}
+{% block body %}
+<div class="container-fluid"><div class="row">
+{% include 'partials/sidebar_admin.html.twig' %}
+<div class="col-md-10 p-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold mb-0" style="color:var(--cafe-dark);"><i class="bi bi-door-open me-2"></i>Salles</h2>
+        <a href="{{ path('salle_new') }}" class="btn btn-cafe"><i class="bi bi-plus-lg me-1"></i>Ajouter</a>
+    </div>
+    {% for msg in app.flashes('success') %}<div class="alert alert-success py-2 mb-3"><i class="bi bi-check-circle me-1"></i>{{ msg }}</div>{% endfor %}
+    <div class="card">
+        <div class="card-header-cafe"><i class="bi bi-list me-2"></i>{{ salles|length }} salle(s)</div>
+        <div class="card-body p-0">
+            {% if salles is empty %}
+                <div class="p-4 text-center text-muted"><i class="bi bi-inbox fs-1 d-block mb-2"></i>Aucune salle enregistrée.</div>
+            {% else %}
+            <table class="table table-hover mb-0">
+                <thead><tr><th>#</th><th>Code</th><th>Capacité</th><th>Localisation</th><th class="text-center">Actions</th></tr></thead>
+                <tbody>
+                {% for s in salles %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td><span class="badge-cafe fw-bold">{{ s.code }}</span></td>
+                    <td>{{ s.capacite }} places</td>
+                    <td>{{ s.localisation }}</td>
+                    <td class="text-center">
+                        <a href="{{ path('salle_edit', {id: s.id}) }}" class="btn btn-sm btn-outline-cafe me-1"><i class="bi bi-pencil"></i></a>
+                        <form method="POST" action="{{ path('salle_delete', {id: s.id}) }}" class="d-inline" onsubmit="return confirm('Supprimer cette salle ?')">
+                            <input type="hidden" name="_token" value="{{ csrf_token('delete'~s.id) }}">
+                            <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+            {% endif %}
+        </div>
+    </div>
+</div></div></div>
+{% endblock %}

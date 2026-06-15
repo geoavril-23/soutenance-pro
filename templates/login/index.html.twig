@@ -1,0 +1,79 @@
+{% extends 'base.html.twig' %}
+{% block title %}Connexion — SoutenancePro{% endblock %}
+
+{% block body %}
+<div class="min-vh-100 d-flex align-items-center justify-content-center" style="background:linear-gradient(135deg,#4A3728 0%,#6F4E37 100%);">
+    <div class="card shadow-lg" style="width:420px;">
+        <div class="text-center py-5 px-4" style="background:linear-gradient(135deg,var(--cafe) 0%,var(--cafe-dark) 100%);border-radius:16px 16px 0 0;">
+            <i class="bi bi-mortarboard-fill text-white" style="font-size:3rem;"></i>
+            <h4 class="text-white fw-bold mt-2 mb-0">SoutenancePro</h4>
+            <small class="text-white opacity-75">Gestion des soutenances de fin d'études</small>
+        </div>
+        <div class="card-body p-4">
+
+            {% for msg in app.flashes('success') %}
+                <div class="alert alert-success py-2"><i class="bi bi-check-circle me-1"></i>{{ msg }}</div>
+            {% endfor %}
+            {% for msg in app.flashes('google_error') %}
+                <div class="alert alert-warning py-2"><i class="bi bi-google me-1"></i>{{ msg }}</div>
+            {% endfor %}
+
+            {% if error %}
+                {% set msgKey = error.messageKey %}
+                {% if 'Invalid credentials' in msgKey %}
+                    {% set friendlyMsg = 'Email ou mot de passe incorrect.' %}
+                {% elseif 'Username could not be found' in msgKey %}
+                    {% set friendlyMsg = 'Aucun compte trouvé avec cet email.' %}
+                {% elseif 'Account is disabled' in msgKey %}
+                    {% set friendlyMsg = 'Ce compte est désactivé. Contactez un administrateur.' %}
+                {% elseif 'Too many failed login attempts' in msgKey %}
+                    {% set friendlyMsg = 'Trop de tentatives échouées. Réessayez dans quelques minutes.' %}
+                {% elseif 'CSRF' in msgKey or 'csrf' in msgKey %}
+                    {% set friendlyMsg = 'Session expirée. Veuillez réessayer.' %}
+                {% else %}
+                    {% set friendlyMsg = 'Connexion impossible. Vérifiez vos identifiants.' %}
+                {% endif %}
+                <div class="alert alert-danger py-2"><i class="bi bi-exclamation-circle me-1"></i>{{ friendlyMsg }}</div>
+            {% endif %}
+
+            <form method="POST" action="{{ path('app_login') }}">
+                <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Email</label>
+                    <div class="input-group">
+                        <span class="input-group-text" style="background:var(--cafe-pale);"><i class="bi bi-envelope" style="color:var(--cafe);"></i></span>
+                        <input type="email" name="_username" class="form-control" value="{{ last_username }}" placeholder="votre@email.com" autofocus>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label fw-semibold">Mot de passe</label>
+                    <div class="input-group">
+                        <span class="input-group-text" style="background:var(--cafe-pale);"><i class="bi bi-lock" style="color:var(--cafe);"></i></span>
+                        <input type="password" name="_password" class="form-control" placeholder="••••••••">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-cafe w-100 py-2 fw-semibold mb-3">
+                    <i class="bi bi-box-arrow-in-right me-2"></i>Se connecter
+                </button>
+            </form>
+
+            <div class="text-center"><span class="text-muted small">ou</span></div>
+
+            <a href="{{ path('connect_google') }}" class="btn btn-outline-danger w-100 mt-2 py-2 rounded-pill">
+                <i class="bi bi-google me-2"></i>Continuer avec Google
+            </a>
+
+            <hr class="my-3">
+            <div class="text-center">
+                <span class="text-muted small">Pas encore de compte ?</span>
+                <a href="{{ path('app_register') }}" class="btn btn-outline-secondary btn-sm ms-2 rounded-pill">
+                    <i class="bi bi-person-plus me-1"></i>Créer un compte
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
